@@ -31,9 +31,7 @@ u8 RTC_Init(void)
 	u8 temp=0;
 	RCC_APB1PeriphClockCmd(RCC_APB1Periph_PWR | RCC_APB1Periph_BKP, ENABLE);	//使能PWR和BKP外设时钟   
 	PWR_BackupAccessCmd(ENABLE);	//使能后备寄存器访问  
-// 原来的判断：if (BKP_ReadBackupRegister(BKP_DR1) != 0x5050)
-// 改成下面这样，强制进入初始化，清空旧数据
-//if (1)  // 强制初始化RTC，重置时间！
+	/* 首次上电：BKP_DR1 != 0x5050 时配置 LSE、预分频并写入初始时间 */
 	if (BKP_ReadBackupRegister(BKP_DR1) != 0x5050)
 {	 			
 	BKP_DeInit();	// 复位备份区域（关键！清除旧数据）
@@ -53,7 +51,7 @@ u8 RTC_Init(void)
 	RTC_EnterConfigMode();
 	RTC_SetPrescaler(32767);
 	RTC_WaitForLastTask();
-	RTC_Set(2015,5,14,12,00,00);  // 你的正确时间
+	RTC_Set(2026, 5, 15, 12, 0, 0);  /* first-run default time */
 	RTC_ExitConfigMode();
 	BKP_WriteBackupRegister(BKP_DR1, 0X5050);	
 }

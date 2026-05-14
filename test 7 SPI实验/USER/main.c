@@ -49,7 +49,8 @@ const u8 TEXT_Buffer[]={"STM32F103ZE SPI-W25Q16"};
 		LED0=!LED0;//DS0闪烁
 	}
 	OLED_ShowString(0,0,"W25Q16 Ready!",2);    
-	FLASH_SIZE=128*1024*1024;	//FLASH 大小为16M字节
+	/* W25Q16：16 Mbit = 2 MB；读写地址必须在此范围内 */
+	FLASH_SIZE = 2UL * 1024UL * 1024UL;
 	 	
 	
 	while(1)
