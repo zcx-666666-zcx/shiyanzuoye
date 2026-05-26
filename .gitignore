@@ -1,1 +1,24 @@
 .DS_Store
+Thumbs.db
+
+# Keil / ARM build outputs
+**/OBJ/
+*.uvguix*
+*.uvoptx
+*.crf
+*.d
+*.o
+*.axf
+*.htm
+*.lnp
+*.dep
+*.build_log.htm
+*.lst
+*.map
+*.sct
+*.Bak
+ExtDll.iex
+
+# IDE / debug
+*.dbgconf
+JLinkSettings.ini
